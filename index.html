@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <div class="app-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Smart Parking System</p>
+          <h1>Kontrol parkir modern yang aman dan cepat.</h1>
+          <p class="hero-copy">
+            Pantau status kendaraan, kelola member, dan kirim notifikasi secara real-time
+            untuk pengalaman parkir yang profesional.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="pill active" data-view="admin">Mode Admin</button>
+          <button class="pill" data-view="user">Mode Pengguna</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="adminView" class="view-panel active">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <p>Total Member</p>
+              <h2 id="memberCount">0</h2>
+            </article>
+            <article class="stat-card">
+              <p>Parkir Aktif</p>
+              <h2 id="activeCount">0</h2>
+            </article>
+            <article class="stat-card">
+              <p>Slot Tersedia</p>
+              <h2 id="availableCount">0</h2>
+            </article>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="member">Daftar Member</button>
+            <button class="tab-btn" data-tab="log">Data Masuk/Keluar</button>
+            <button class="tab-btn" data-tab="register">Pendaftaran Baru</button>
+          </div>
+
+          <div class="tab-content active" id="memberTab">
+            <div class="card">
+              <div class="card-header">
+                <h3>Daftar Member</h3>
+                <span class="badge">Terintegrasi RFID</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID RFID UHF</th>
+                    <th>RFID Tag</th>
+                    <th>Plat</th>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="memberTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="logTab">
+            <div class="card">
+              <div class="card-header">
+                <h3>Riwayat Masuk & Keluar</h3>
+                <span class="badge">Realtime</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Jenis</th>
+                    <th>Plat</th>
+                    <th>Nama</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="logTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="registerTab">
+            <div class="card register-card">
+              <div class="card-header">
+                <h3>Pendaftaran Member Baru</h3>
+                <span class="badge">Form Validasi</span>
+              </div>
+              <form id="registerForm" class="register-form">
+                <div class="field-group">
+                  <label for="rfidUhf">ID RFID UHF</label>
+                  <input id="rfidUhf" name="rfidUhf" placeholder="Contoh: 6102A4F7" required />
+                </div>
+                <div class="field-group">
+                  <label for="rfidTag">RFID Tag</label>
+                  <input id="rfidTag" name="rfidTag" placeholder="Contoh: TAG-1024" required />
+                </div>
+                <div class="field-group">
+                  <label for="plate">Plat Nomor</label>
+                  <input id="plate" name="plate" placeholder="Contoh: B 1234 ABC" required />
+                </div>
+                <div class="field-group">
+                  <label for="name">Nama</label>
+                  <input id="name" name="name" placeholder="Nama lengkap" required />
+                </div>
+                <div class="field-group">
+                  <label for="nim">NIM</label>
+                  <input id="nim" name="nim" placeholder="Contoh: 202310101" required />
+                </div>
+                <button type="submit" class="primary-btn">Daftarkan Member</button>
+              </form>
+              <p id="formMessage" class="form-message" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="userView" class="view-panel">
+          <div class="user-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Daftar Kendaraan Sedang Parkir</h3>
+                <span class="badge">Live Tracking</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Plat</th>
+                    <th>Nama</th>
+                    <th>Waktu Masuk</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="parkedTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="side-stack">
+              <div class="card highlight-card">
+                <p class="eyebrow">Slot Tersedia</p>
+                <h2 id="userAvailableSlots">0</h2>
+                <p>Jumlah ruang parkir yang masih kosong saat ini.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Kontrol Kendaraan</h3>
+                </div>
+                <div class="control-form">
+                  <div class="field-group">
+                    <label for="entryPlate">Plat Nomor</label>
+                    <input id="entryPlate" placeholder="B 1234 ABC" />
+                  </div>
+                  <div class="field-group">
+                    <label for="entryName">Nama Pemilik</label>
+                    <input id="entryName" placeholder="Nama pemilik" />
+                  </div>
+                  <div class="actions">
+                    <button id="entryBtn" class="primary-btn">Masuk</button>
+                    <button id="exitBtn" class="secondary-btn">Keluar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card telegram-card">
+                <div class="card-header">
+                  <h3>Notifikasi Telegram</h3>
+                  <span class="badge">Simulasi</span>
+                </div>
+                <ul id="telegramLog" class="telegram-log"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
